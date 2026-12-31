@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09090b">
+  <meta name="description" content="CLAN SPARK — مساحة لحفظ الملفات بموافقة أصحابها" data-meta-text="description">
+  <title>CLAN ┊ SPARK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config/settings.js"></script>
+  <script src="config/texts.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" data-text="brand">𝑪𝑳𝑨𝑵 ┊☭┊𝑺𝑷𝑨𝑹𝑲</a>
+    <nav class="nav">
+      <a href="#home" data-text="home">الرئيسية</a>
+      <button class="nav-button" id="openAuth" data-text="signIn">تسجيل الدخول</button>
+      <button class="nav-button hidden" id="openDashboard" data-text="dashboard">لوحة المؤسس</button>
+      <button class="nav-button hidden" id="logoutBtn" data-text="logout">تسجيل الخروج</button>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero section-wrap">
+      <div class="hero-kicker"><span class="pulse"></span><span>PRIVATE CLOUD SPACE / 2027</span></div>
+      <h1 data-text="year">2027</h1>
+      <p class="hero-intro" data-text="intro">بحلول السنة الجديدة قررت أسوي ذا الموقع</p>
+      <p class="hero-sub" data-text="subtitle">مساحة خاصة لحفظ الملفات ومزامنتها بإذن أصحابها.</p>
+      <button class="primary-btn" id="heroStart"><span data-text="heroButton">ابدأ الآن</span><b>↙</b></button>
+      <div class="hero-line"></div>
+    </section>
+
+    <section class="memories section-wrap">
+      <div class="section-heading"><span data-text="memoriesEyebrow">01 / THE BEGINNING</span><h2 data-text="memoriesTitle">أربع لقطات من البداية</h2></div>
+      <div class="memory-grid">
+        <figure class="memory memory-tall"><img src="assets/scene-01.svg" alt="مشهد أول"><figcaption data-text="memoryOne">01 — البداية</figcaption></figure>
+        <figure class="memory"><img src="assets/scene-02.svg" alt="مشهد ثان"><figcaption data-text="memoryTwo">02 — الطريق</figcaption></figure>
+        <figure class="memory"><img src="assets/scene-03.svg" alt="مشهد ثالث"><figcaption data-text="memoryThree">03 — التفاصيل</figcaption></figure>
+        <figure class="memory memory-wide"><img src="assets/scene-04.svg" alt="مشهد رابع"><figcaption data-text="memoryFour">04 — القادم</figcaption></figure>
+      </div>
+      <p class="edit-note" data-text="imageNote">لتغيير الصور، استبدل الصور داخل مجلد assets مع الاحتفاظ بأسماء الملفات نفسها.</p>
+    </section>
+
+    <section class="features section-wrap">
+      <div class="section-heading"><span data-text="featuresEyebrow">02 / THE SPACE</span><h2 data-text="featuresTitle">كل شيء واضح من البداية</h2></div>
+      <div class="feature-grid">
+        <article><i>✳</i><h3 data-text="feature1">مساحة منظمة</h3><p data-text="featureOneDescription">ترتيب الملفات وحفظ بياناتها في مكان واحد.</p></article>
+        <article><i>⌁</i><h3 data-text="feature2">صلاحيات واضحة</h3><p data-text="featureTwoDescription">المؤسس وحده يستطيع استعراض الملفات المرفوعة.</p></article>
+        <article><i>◉</i><h3 data-text="feature3">تحكم بالمزامنة</h3><p data-text="featureThreeDescription">تقدر توقف الرفعات الجديدة في أي وقت.</p></article>
+      </div>
+    </section>
+
+    <section class="account-area section-wrap" id="accountArea">
+      <div class="section-heading"><span data-text="accountEyebrow">03 / YOUR SPACE</span><h2 data-text="accountTitle">مساحتك</h2></div>
+      <div id="accountContent" class="account-card">
+        <p class="muted" data-text="accountPrompt">سجّل الدخول للوصول إلى إعدادات المزامنة.</p>
+        <button class="primary-btn" id="accountSignIn"><span data-text="signIn">تسجيل الدخول</span> <b>↙</b></button>
+      </div>
+    </section>
+
+    <section class="founder-area section-wrap hidden" id="founderArea">
+      <div class="section-heading"><span data-text="founderEyebrow">04 / CONTROL ROOM</span><h2 data-text="founderTitle">لوحة المؤسس</h2></div>
+      <div class="stats-grid" id="statsGrid"></div>
+      <div class="admin-toolbar"><input id="adminSearch" type="search" placeholder="ابحث باسم المستخدم أو الملف..." data-placeholder="adminSearchPlaceholder"><button class="ghost-btn" id="refreshAdmin" data-text="adminRefresh">تحديث البيانات</button></div>
+      <div class="admin-columns">
+        <div class="panel"><div class="panel-title"><h3 data-text="usersHeader">الحسابات</h3><span id="usersCount">0</span></div><div id="usersList" class="data-list"></div></div>
+        <div class="panel"><div class="panel-title"><h3 data-text="filesHeader">الملفات المرفوعة</h3><span id="filesCount">0</span></div><div id="filesList" class="data-list"></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><span data-text="brand">𝑪𝑳𝑨𝑵 ┊☭┊𝑺𝑷𝑨𝑹𝑲</span><span>© 2027 — PRIVATE SPACE</span></footer>
+
+  <div class="modal hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal-backdrop" data-close="authModal"></div>
+    <div class="modal-card">
+      <button class="close-btn" data-close="authModal" aria-label="إغلاق" data-text="close">×</button>
+      <div class="modal-mark">C / S</div>
+      <h2 id="authTitle" data-text="loginTitle">أهلاً بعودتك</h2>
+      <div class="auth-tabs"><button class="active" data-mode="login" data-text="signIn">تسجيل الدخول</button><button data-mode="register" data-text="signUp">إنشاء حساب</button></div>
+      <form id="authForm">
+        <label><span data-text="usernameLabel">اسم المستخدم</span><input id="authUsername" autocomplete="username" minlength="3" maxlength="24" required placeholder="مثال: spark_01" data-placeholder="usernamePlaceholder"></label>
+        <label><span data-text="passwordLabel">كلمة المرور</span><input id="authPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="8 أحرف على الأقل" data-placeholder="passwordPlaceholder"></label>
+        <p class="form-hint" data-text="usernameRule">اسم المستخدم: أحرف إنجليزية صغيرة وأرقام وشرطة سفلية فقط.</p>
+        <button class="primary-btn full" type="submit" id="authSubmit">دخول <b>↙</b></button>
+        <p class="form-message" id="authMessage" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <template id="fileTemplate"><div class="file-row"><div class="file-icon">▧</div><div class="file-info"><strong></strong><small></small></div><div class="file-actions"></div></div></template>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
